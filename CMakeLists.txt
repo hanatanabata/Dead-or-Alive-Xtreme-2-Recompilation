@@ -17,6 +17,8 @@ set(DOAX2_SOURCES
     src/main.cpp
     src/doax2_60fps.cpp
     src/doax2_d3d_trace.cpp
+    src/doax2_bust_physics.cpp
+    src/doax2_debug_menu.cpp
 )
 
 if(WIN32)

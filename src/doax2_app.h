@@ -6,7 +6,11 @@
 
 #include <rex/rex_app.h>
 
+#include "doax2_debug_menu.h"
 #include "doax2_fps_telemetry.h"
+
+#include <rex/ui/imgui_dialog.h>
+#include <rex/ui/keybinds.h>
 
 class Doax2App : public rex::ReXApp {
  public:
@@ -28,16 +32,29 @@ class Doax2App : public rex::ReXApp {
     });
   }
 
+  // F2 debug menu and the breast physics mode badge (F11).
+  void OnConfigureFonts(ImFontAtlas* atlas) override { doax2_debug_menu::ConfigureFonts(atlas); }
+  void OnCreateDialogs(rex::ui::ImGuiDrawer* drawer) override {
+    debug_menu_ = doax2_debug_menu::Create(drawer);
+  }
+  // Destroy the dialog before ReXApp tears down its ImGui drawer.
+  void OnShutdown() override {
+    rex::ui::UnregisterBind("bind_doax2_debug_menu");
+    rex::ui::UnregisterBind("bind_doax2_bust_cycle");
+    debug_menu_.reset();
+  }
+
   // Override virtual hooks for customization:
   // void OnPostInitLogging() override {}
   // void OnPreSetup(rex::RuntimeConfig& config) override {}
   // void OnLoadXexImage(std::string& xex_image) override {}
   // void OnPostLoadXexImage() override {}
   // void OnPostSetup() override {}
-  // void OnCreateDialogs(rex::ui::ImGuiDrawer* drawer) override {}
   // std::unique_ptr<rex::ui::ImGuiDialog> CreateAchievementsOverlay() override;
   // std::unique_ptr<rex::ui::AchievementNotificationDialog>
   // CreateAchievementNotificationDialog() override;
-  // void OnShutdown() override {}
   // void OnConfigurePaths(rex::PathConfig& paths) override {}
+
+ private:
+  std::unique_ptr<rex::ui::ImGuiDialog> debug_menu_;
 };

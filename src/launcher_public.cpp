@@ -127,6 +127,7 @@ struct Settings {
   bool photo_fxaa = false;         // FXAA pass on the saved PNG
   bool photo_supersample = false;  // save at 1/1.5 of the render size, area-averaged
   int money_multiplier = 1;  // winnings x1 (original), x10, x15, x20, x100
+  int bust_physics = 0;      // 0 original, 1 soft, 2 medium, 3 firm (doax2_bust_physics)
   bool keyboard = true;
   std::array<std::array<std::string, 2>, kKeyActionCount> keys = [] {
     std::array<std::array<std::string, 2>, kKeyActionCount> defaults;
@@ -305,6 +306,7 @@ Settings LoadSettings() {
   if (settings.money_multiplier != 10 && settings.money_multiplier != 15 && settings.money_multiplier != 20 &&
       settings.money_multiplier != 100)
     settings.money_multiplier = 1;
+  settings.bust_physics = std::clamp(ReadInt(values, "bust_physics", settings.bust_physics), 0, 3);
   settings.keyboard = ReadBool(values, "keyboard", settings.keyboard);
   for (size_t i = 0; i < kKeyActionCount; ++i) {
     auto found = values.find(std::string("key_") + kKeyActions[i].id);
@@ -352,6 +354,7 @@ void SaveSettings() {
          << "photo_fxaa=" << (s.photo_fxaa ? "true" : "false") << '\n'
          << "photo_supersample=" << (s.photo_supersample ? "true" : "false") << '\n'
          << "money_multiplier=" << s.money_multiplier << '\n'
+         << "bust_physics=" << s.bust_physics << '\n'
          << "keyboard=" << (s.keyboard ? "true" : "false") << '\n';
   for (size_t i = 0; i < kKeyActionCount; ++i)
     output << "key_" << kKeyActions[i].id << '=' << s.keys[i][0] << ',' << s.keys[i][1] << '\n';
@@ -671,6 +674,8 @@ void Launch(HWND window) {
       + L" --hires_resolve_capture_supersample=" + true_false(s.photo_supersample)
       + L" --doax2_hires_photos=" + true_false(s.hires_photos)
       + L" --doax2_money_multiplier=" + std::to_wstring(s.money_multiplier)
+      // Breast physics preset; F11 / the F2 debug menu change it in game.
+      + L" --doax2_bust_physics=" + std::to_wstring(s.bust_physics)
       // Keyboard as a controller (merged with any connected pad); no mouse look.
       + L" --mnk_mode=" + true_false(s.keyboard) + L" --mnk_mouse=false";
   for (size_t i = 0; i < kKeyActionCount; ++i)
@@ -1853,6 +1858,15 @@ void PaintSettings(Graphics& g) {
                         StepOption(s.money_multiplier, std::vector<int>{1, 10, 15, 20, 100}, direction);
                       });
        }},
+      {L"Breast Physics",
+       L"Original lets each side bounce on its own and keep swinging long after the girl stops. Soft, "
+       L"Medium and Firm move both sides together and settle sooner, from loosest to tightest.\n\n"
+       L"In game, F11 cycles the modes and F2 opens a menu to fine-tune them.",
+       [&s](Graphics& g, const RectF& r) {
+         static const wchar_t* const kNames[] = {L"Original", L"Soft", L"Medium", L"Firm"};
+         DrawSelector(g, r, kNames[std::clamp(s.bust_physics, 0, 3)],
+                      [&s](int direction) { StepOption(s.bust_physics, std::vector<int>{0, 1, 2, 3}, direction); });
+       }},
       {L"Show FPS Overlay",
        L"Shows the current frame rate in the corner of the game window.\n\n"
        L"Useful for checking that the game holds 30 or 60 FPS on your PC.",
@@ -1879,7 +1893,7 @@ void PaintSettings(Graphics& g) {
        L"is one). Never share game files.",
        [](Graphics& g, const RectF& r) { DrawButton(g, r, L"OPEN LOGS FOLDER", 24, OpenLogsFolder); }},
   };
-  PaintSubPage(g, L"SETTINGS", rows, RowStyle{86, 34, 0, true});
+  PaintSubPage(g, L"SETTINGS", rows, RowStyle{76, 32, 0, true});
 }
 
 // A separate window with one example photo, scaled to fit (never enlarged past 1:1 more than the
