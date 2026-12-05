@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.4.1 (this fork)
 
 ### Chest physics option
 
