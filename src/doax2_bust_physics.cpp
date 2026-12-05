@@ -34,14 +34,14 @@
 #include <string>
 
 REXCVAR_DEFINE_INT32(doax2_bust_physics, 0, "DOAX2",
-                     "Breast physics: 0 = original, 1 = soft, 2 = medium, 3 = firm, "
+                     "Chest physics: 0 = original, 1 = soft, 2 = medium, 3 = firm, "
                      "4 = custom (doax2_bust_coupling/damping/amplitude), 9 = debug: freeze the springs");
 REXCVAR_DEFINE_DOUBLE(doax2_bust_coupling, 0.3, "DOAX2",
-                      "Custom breast physics: share of the left/right difference removed per step (0..1)");
+                      "Custom chest physics: share of the left/right difference removed per step (0..1)");
 REXCVAR_DEFINE_DOUBLE(doax2_bust_damping, 0.93, "DOAX2",
-                      "Custom breast physics: extra velocity multiplier per step (0..1, lower settles faster)");
+                      "Custom chest physics: extra velocity multiplier per step (0..1, lower settles faster)");
 REXCVAR_DEFINE_DOUBLE(doax2_bust_amplitude, 1.0, "DOAX2",
-                      "Custom breast physics: displacement multiplier per step (0..1, lower moves less)");
+                      "Custom chest physics: displacement multiplier per step (0..1, lower moves less)");
 
 REX_EXTERN(__imp__sub_82489D68);
 

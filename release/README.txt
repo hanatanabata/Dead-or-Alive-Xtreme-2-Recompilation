@@ -21,6 +21,12 @@ Dead or Alive Xtreme 2 for the Xbox 360 (retail disc, title ID 544307D2).
      saves, settings and game files). The launcher also checks when it opens
      and shows "Update available" on the main screen only if there is one
      (turn off with Check for Updates at Startup in SETTINGS).
+   - CHEST PHYSICS (this fork, in SETTINGS): Original (default) keeps the
+     game's own simulation, in which each side moves on its own and keeps
+     moving for several seconds after a character stops. Soft, Medium and
+     Firm keep both sides in step and let the movement settle sooner, from
+     lightest to strongest. In game, F11 cycles the settings and F2 opens a
+     tuning panel. No game files are changed.
    Press ? next to an option for an explanation; changes are saved
    automatically in config\launcher.ini.
 3. Saves are stored in the "userdata" folder next to the launcher, and photos

@@ -2,19 +2,21 @@
 
 ## Unreleased
 
-### Breast physics option
+### Chest physics option
 
-- **New Breast Physics setting** (Settings page of the launcher): Original,
-  Soft, Medium or Firm. The original physics let each breast bounce on its
-  own and keep swinging for seconds after the girl stops. Soft, Medium and
-  Firm move both sides together and let the motion settle sooner, from
-  loosest to tightest. Original is the default and leaves the game as it was.
-- **F11** cycles Original > Soft > Medium > Firm in game; the current mode
-  is shown at the top of the screen for a moment.
-- **F2** opens a debug menu to fine-tune it: left/right sync, damping and
-  swing size sliders (Custom mode) and live graphs of each girl's springs.
-  Values changed there are not saved.
-- How the game's physics work is documented in `docs/notes/breast-physics.md`.
+- **New Chest Physics setting** (Settings page of the launcher): Original,
+  Soft, Medium or Firm. The original simulation moves each side on its own
+  with very little damping, so the two sides drift out of step and keep
+  moving for several seconds after a character stops. Soft, Medium and Firm
+  keep both sides in step and let the movement settle sooner, from lightest
+  to strongest. Original is the default and leaves the game unchanged.
+- **F11** cycles Original > Soft > Medium > Firm in game; the current
+  setting is shown at the top of the screen for a moment.
+- **F2** opens a tuning panel: left/right sync, damping and range sliders
+  (Custom mode) and live graphs of each character's simulation. Values
+  changed there are not saved.
+- How the original simulation works is documented in
+  `docs/notes/breast-physics.md`.
 
 ## 1.2.4
 

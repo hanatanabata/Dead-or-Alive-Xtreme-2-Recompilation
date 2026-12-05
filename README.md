@@ -80,6 +80,29 @@ Thanks to [mc711](https://github.com/mc711) for bringing up the save editor in
 [360haven forum](https://www.360haven.com/forums/showthread.php/12067-Dead-or-Alive-Xtreme-2-Save-Editor)
 for posting the original 2012 save editor this one is based on.
 
+## Chest physics (this fork)
+
+This fork adds one option that the original release does not have.
+
+The original game animates chest movement with a simple spring simulation.
+Each side is simulated on its own with very little damping, so the two sides
+can drift out of step and the movement continues for several seconds after a
+character stops.
+
+**Settings > Chest Physics** offers:
+
+| Setting | Effect |
+|---|---|
+| **Original** (default) | Unchanged from the original game. |
+| **Soft** | Light correction: both sides move together more and settle a little sooner. |
+| **Medium** | Moderate correction. |
+| **Firm** | Strongest correction: the movement settles quickly. |
+
+In game, **F11** cycles the settings and **F2** opens a tuning panel for
+testing. No models or game files are changed; the option only adjusts the
+existing simulation while the game runs. Technical details are in
+[docs/notes/breast-physics.md](docs/notes/breast-physics.md).
+
 ## Renderers
 
 Choose the renderer under **Renderer** on the launcher's **Graphics Settings**

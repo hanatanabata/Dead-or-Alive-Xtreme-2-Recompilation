@@ -1858,10 +1858,11 @@ void PaintSettings(Graphics& g) {
                         StepOption(s.money_multiplier, std::vector<int>{1, 10, 15, 20, 100}, direction);
                       });
        }},
-      {L"Breast Physics",
-       L"Original lets each side bounce on its own and keep swinging long after the girl stops. Soft, "
-       L"Medium and Firm move both sides together and settle sooner, from loosest to tightest.\n\n"
-       L"In game, F11 cycles the modes and F2 opens a menu to fine-tune them.",
+      {L"Chest Physics",
+       L"Original is the game's own simulation: each side moves on its own and keeps moving for "
+       L"several seconds after a character stops. Soft, Medium and Firm keep both sides in step and "
+       L"settle sooner, from lightest to strongest correction.\n\n"
+       L"In game, F11 cycles the settings and F2 opens a tuning panel.",
        [&s](Graphics& g, const RectF& r) {
          static const wchar_t* const kNames[] = {L"Original", L"Soft", L"Medium", L"Firm"};
          DrawSelector(g, r, kNames[std::clamp(s.bust_physics, 0, 3)],

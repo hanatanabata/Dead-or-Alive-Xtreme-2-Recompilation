@@ -40,7 +40,7 @@ constexpr int32_t kModeChoices[] = {doax2_bust::kOriginal, doax2_bust::kSoft,   
 
 void DrawBadge(ImGuiIO& io, const doax2_bust::Settings& s) {
   char label[64];
-  std::snprintf(label, sizeof(label), "Breast physics: %s", doax2_bust::ModeName(s.mode));
+  std::snprintf(label, sizeof(label), "Chest physics: %s", doax2_bust::ModeName(s.mode));
   PushSized(badge_font);
   ImGui::SetNextWindowPos(ImVec2(io.DisplaySize.x * 0.5f, 10), ImGuiCond_Always, ImVec2(0.5f, 0));
   ImGui::SetNextWindowBgAlpha(0.55f);
@@ -110,7 +110,7 @@ class DebugMenuDialog : public rex::ui::ImGuiDialog {
     bool open = true;
     PushSized(menu_font);
     if (ImGui::Begin("DOAX2 Debug (F2)", &open, ImGuiWindowFlags_NoSavedSettings)) {
-      if (ImGui::CollapsingHeader("Breast physics", ImGuiTreeNodeFlags_DefaultOpen)) DrawBustSection();
+      if (ImGui::CollapsingHeader("Chest physics", ImGuiTreeNodeFlags_DefaultOpen)) DrawBustSection();
       ImGui::Separator();
       bool always = badge_always.load();
       if (ImGui::Checkbox("Always show the mode badge", &always)) badge_always.store(always);
@@ -140,7 +140,7 @@ void ConfigureFonts(ImFontAtlas* atlas) {
 std::unique_ptr<rex::ui::ImGuiDialog> Create(rex::ui::ImGuiDrawer* drawer) {
   rex::ui::RegisterBind("bind_doax2_debug_menu", "F2", "Toggle the DOAX2 debug menu",
                         [] { menu_open.store(!menu_open.load()); });
-  rex::ui::RegisterBind("bind_doax2_bust_cycle", "F11", "Cycle the breast physics mode",
+  rex::ui::RegisterBind("bind_doax2_bust_cycle", "F11", "Cycle the chest physics setting",
                         [] { doax2_bust::CycleMode(); });
   return std::make_unique<DebugMenuDialog>(drawer);
 }
