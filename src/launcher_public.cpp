@@ -734,7 +734,7 @@ void OpenLogsFolder() {
 // and deleted on the next start.
 
 constexpr const wchar_t* kUpdateUrl =
-    L"https://api.github.com/repos/hibikifukui22/Dead-or-Alive-Xtreme-2-Recompilation/releases/latest";
+    L"https://api.github.com/repos/hanatanabata/Dead-or-Alive-Xtreme-2-Recompilation/releases/latest";
 constexpr const wchar_t* kOldSuffix = L".update-old";
 constexpr UINT kUpdateChanged = WM_APP + 2;  // posted by the update thread: repaint
 constexpr UINT_PTR kUpdateTimer = 3;         // animates steps of unknown length
